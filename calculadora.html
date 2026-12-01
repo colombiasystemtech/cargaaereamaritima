@@ -190,7 +190,7 @@ td .use{font:600 .78rem var(--f-body);color:var(--accent);background:none;border
 <div class="wrap">
   <header class="top">
     <span></span>
-    <nav class="tabs" aria-label="Secciones">
+    <nav class="tabs" id="tabs-admin" aria-label="Secciones" style="display: none">
       <a href="#cotizar" id="t-cot" data-i18n="tCot">Cotizar</a>
       <a href="#aranceles" id="t-ar" data-i18n="tAr">Tabla de aranceles</a>
       <a href="#tarifa" id="t-tar" data-i18n="tTar">Tarifa</a>
@@ -207,7 +207,6 @@ td .use{font:600 .78rem var(--f-body);color:var(--accent);background:none;border
         </div>
         <div class="tar-sum">
           <div><span class="lbl" data-i18n="tarVig">Tarifa vigente</span><strong id="tar-resumen"></strong></div>
-          <a href="#tarifa" data-i18n="verTar">Ver tarifa</a>
         </div>
         <div class="upload" id="drop">
           <label for="archivo" data-i18n="leer">Leer factura (PDF, JPG o PNG)</label>
@@ -978,8 +977,11 @@ function usar(a) { $('lineas').innerHTML = ''; agregarLinea({ id: a.id, valor: 1
 $('ar-q').addEventListener('input', pintarAr); $('ar-src').addEventListener('change', pintarAr);
 document.querySelectorAll('.dchip').forEach(c => c.addEventListener('click', () => { fDai = c.dataset.d; document.querySelectorAll('.dchip').forEach(x => x.setAttribute('aria-pressed', String(x === c))); pintarAr(); }));
 
+/* Las pestañas de aranceles y tarifa solo se ven en modo administrador (window.CAM_ADMIN = true) */
+const ADMIN = !!window.CAM_ADMIN;
+if (ADMIN) $('tabs-admin').style.display = '';
 function route() {
-  const v = location.hash === '#aranceles' ? 'ar' : location.hash === '#tarifa' ? 'tar' : 'cot';
+  const v = !ADMIN ? 'cot' : location.hash === '#aranceles' ? 'ar' : location.hash === '#tarifa' ? 'tar' : 'cot';
   [['cot', 'v-cot', 't-cot'], ['ar', 'v-ar', 't-ar'], ['tar', 'v-tar', 't-tar']].forEach(([k, sec, tab]) => { $(sec).hidden = k !== v; if (k === v) $(tab).setAttribute('aria-current', 'page'); else $(tab).removeAttribute('aria-current'); });
 }
 window.addEventListener('hashchange', route);
@@ -1000,6 +1002,35 @@ document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', 
 /* Inicio: sin datos; el cliente elige destino, artículos y caja */
 agregarLinea();
 pintarCajas(); pintarAr(); route();
+
+/* Tarifas editables: se leen de WordPress (/wp-json/cam/v1/tarifas) o de tarifas.json.
+   Si no hay conexión, se usan los valores de TARIFA_BASE incluidos arriba. */
+function aplicarConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object' || !cfg.destinos) return false;
+  if (+cfg.divisorVol > 0) TAR.divisorVol = +cfg.divisorVol;
+  if (+cfg.pesoMax > 0) TAR.pesoMax = +cfg.pesoMax;
+  Object.keys(cfg.destinos).forEach(c => {
+    const v = cfg.destinos[c]; if (!v || !TAR.destinos[c] || !v.flete) return;
+    const okFlete = (v.flete.porLb > 0) || (Array.isArray(v.flete.bandas) && v.flete.bandas.length);
+    if (!okFlete) return;
+    const d = Object.assign({}, v); delete d.whatsapp;
+    d.cargos = Array.isArray(d.cargos) ? d.cargos : [];
+    TAR.destinos[c] = d;
+    const dd = DESTINOS.find(x => x.codigo === c);
+    if (dd && v.whatsapp) dd.whatsapp = String(v.whatsapp).replace(/\D/g, '');
+  });
+  return true;
+}
+(async function cargarTarifas() {
+  const urls = (window.CAM_TARIFAS_URL ? [window.CAM_TARIFAS_URL] : []).concat(['/wp-json/cam/v1/tarifas', 'tarifas.json']);
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { cache: 'no-store' });
+      if (!r.ok) continue;
+      if (aplicarConfig(await r.json())) { resumenTarifa(); pintarTarifa(); render(); return; }
+    } catch (e) {}
+  }
+})();
 let saved = null; try { saved = localStorage.getItem('cam-lang'); } catch (e) {}
 if (!saved) { const nv = (navigator.language || 'es').slice(0, 2); saved = I18N[nv] ? nv : 'es'; }
 setLang(saved);
