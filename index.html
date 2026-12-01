@@ -38,7 +38,8 @@ a{color:#2642FE}a:hover{color:#1A30C9}
 .box-btn.active{border:2px solid #2642FE;background:#EEF0FF;font-weight:700}
 .box-unit{display:block;font-size:12px;font-weight:500;color:#4B5563}
 [hidden]{display:none!important}
-.dest-c{min-height:48px;padding:10px 14px;border:1.5px solid #D9D4EE;border-radius:12px;background:#FFFFFF;color:#1B0670;font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
+.dest-flag{flex:0 0 auto;width:28px;height:21px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px rgba(27,6,112,.15)}.dest-c.on .dest-flag{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.dest-c{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 14px;border:1.5px solid #D9D4EE;border-radius:12px;background:#FFFFFF;color:#1B0670;font:600 15px Inter,sans-serif;text-align:left;cursor:pointer}
 .dest-c.on{border:2px solid #2642FE;background:#2642FE;color:#FFFFFF;font-weight:700}
 .dest-m{height:44px;padding:0 18px;border:1.5px solid #D9D4EE;border-radius:999px;background:#FFFFFF;color:#1B0670;font:600 14px Inter,sans-serif;cursor:pointer}
 .dest-more{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1.5px solid #D9D4EE;border-radius:999px;background:#FFFFFF;color:#2642FE;font:700 13px Inter,sans-serif;cursor:pointer}
@@ -511,7 +512,7 @@ El peso máximo varía según el país.</p>
     var h = '<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">';
     h += '<div style="flex:1 1 300px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">';
     K.forEach(function(c){ var on = c.id===cur.id;
-      h += '<button type="button" class="dest-c'+(on?' on':'')+'" data-c="'+c.id+'" aria-pressed="'+on+'">'+escapeHtml(nm(c))+'</button>'; });
+      h += '<button type="button" class="dest-c'+(on?' on':'')+'" data-c="'+c.id+'" aria-pressed="'+on+'">'+(c.id ? '<img class="dest-flag" src="img/flags/'+c.id+'.png" alt="" width="28" height="21">' : '')+escapeHtml(nm(c))+'</button>'; });
     h += '</div><div style="flex:2 1 560px;min-width:0;background:#FFFFFF;border-radius:20px;border:1px solid #E6E2F5;padding:28px 32px">';
     h += '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px"><h3 style="margin:0;font:800 30px Montserrat,sans-serif;color:#1B0670">'+escapeHtml(nm(cur))+'</h3><div style="display:flex;gap:8px" role="tablist">';
     avail.forEach(function(k){ var on = k===dest.m;
