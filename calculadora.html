@@ -384,7 +384,7 @@ var TARIFA_BASE = {
           cargos: [{ n: 'Fuel', tipo: 'porLb', v: 0.15 }], impuesto: null, pesoMin: 20 },
     MX: { flete: { porLb: 2.5, minimo: 50 },
           cargos: [{ n: 'Seguro', tipo: 'fijo', v: 5 }, { n: 'Fuel', tipo: 'porLb', v: 0.15 }, { n: 'Corte de guía', tipo: 'fijo', v: 5 }],
-          impuesto: { n: 'Impuesto', pct: 30 } },
+          impuesto: { n: 'Impuesto', pct: 30 }, pesoMin: 20, pesoMax: 132 },
     PR: { flete: { porLb: 2.75 },
           cargos: [{ n: 'Seguro', tipo: 'fijo', v: 5 }, { n: 'Corte de guía', tipo: 'fijo', v: 5 }], impuesto: null }
   }
@@ -602,17 +602,17 @@ const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' 
 const EXTRA = {
   es: { from:'Estados Unidos', fleteP:'Flete peso {w} lb × {p}', fleteV:'Flete volumen {w} lb × {p}', fleteMin:'Flete (mínimo {p})', fleteBanda:'Flete hasta {h} lb', impL:'{n} {p}% sobre {v}', impFl:' + {p}% del flete', sinImp:'Sin impuestos para este destino',
     eMin:'El peso mínimo para {d} es {n} lb.', eDecl:'Para {d} el valor declarado debe estar entre {a} y {b}.', eBanda:'Para {d} cotizamos hasta {n} lb por caja. Consulta a un agente.',
-    tFlete:'Flete', tCargos:'Cargos', tImp:'Impuestos', tCond:'Condiciones', porLbTxt:'{p} por lb', minTxt:'mínimo {p}', hastaTxt:'hasta {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'si el valor declarado supera {v}', pesoMinTxt:'peso mínimo {n} lb', declTxt:'valor declarado entre {a} y {b}',
+    tFlete:'Flete', tCargos:'Cargos', tImp:'Impuestos', tCond:'Condiciones', porLbTxt:'{p} por lb', minTxt:'mínimo {p}', hastaTxt:'hasta {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'si el valor declarado supera {v}', pesoMaxTxt:'peso máximo {n} lb', pesoMinTxt:'peso mínimo {n} lb', declTxt:'valor declarado entre {a} y {b}',
     tarHint:'Tarifa por destino tomada de la calculadora de camlogistics.net (sistema Helga). Peso facturable: el mayor entre el real y el volumétrico.', impLeg:'Impuestos', impTxt:'Cada destino cobra los impuestos que aparecen en la tabla, calculados sobre el valor declarado.', impHint:'Los cargos por libra (fuel, intermediación, import fee) se calculan sobre el peso real.',
     arEyebrow:'Tabla arancelaria · incisos SAC y DAI Guatemala 2026 · IVA 12% en todos' },
   en: { from:'United States', fleteP:'Freight by weight {w} lb × {p}', fleteV:'Freight by volume {w} lb × {p}', fleteMin:'Freight (minimum {p})', fleteBanda:'Freight up to {h} lb', impL:'{n} {p}% on {v}', impFl:' + {p}% of freight', sinImp:'No taxes for this destination',
     eMin:'Minimum weight for {d} is {n} lb.', eDecl:'For {d} the declared value must be between {a} and {b}.', eBanda:'For {d} we quote up to {n} lb per box. Ask an agent.',
-    tFlete:'Freight', tCargos:'Charges', tImp:'Taxes', tCond:'Conditions', porLbTxt:'{p} per lb', minTxt:'minimum {p}', hastaTxt:'up to {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'if declared value exceeds {v}', pesoMinTxt:'minimum weight {n} lb', declTxt:'declared value between {a} and {b}',
+    tFlete:'Freight', tCargos:'Charges', tImp:'Taxes', tCond:'Conditions', porLbTxt:'{p} per lb', minTxt:'minimum {p}', hastaTxt:'up to {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'if declared value exceeds {v}', pesoMaxTxt:'maximum weight {n} lb', pesoMinTxt:'minimum weight {n} lb', declTxt:'declared value between {a} and {b}',
     tarHint:'Rates by destination taken from the camlogistics.net calculator (Helga system). Billable weight: the higher of actual and volumetric.', impLeg:'Taxes', impTxt:'Each destination charges the taxes shown in the table, calculated on the declared value.', impHint:'Per-pound charges (fuel, brokerage, import fee) use the actual weight.',
     arEyebrow:'Tariff table · Guatemala SAC codes and duties (DAI) 2026 · 12% VAT on all' },
   pt: { from:'Estados Unidos', fleteP:'Frete por peso {w} lb × {p}', fleteV:'Frete por volume {w} lb × {p}', fleteMin:'Frete (mínimo {p})', fleteBanda:'Frete até {h} lb', impL:'{n} {p}% sobre {v}', impFl:' + {p}% do frete', sinImp:'Sem impostos para este destino',
     eMin:'O peso mínimo para {d} é {n} lb.', eDecl:'Para {d} o valor declarado deve estar entre {a} e {b}.', eBanda:'Para {d} cotamos até {n} lb por caixa. Consulte um agente.',
-    tFlete:'Frete', tCargos:'Taxas', tImp:'Impostos', tCond:'Condições', porLbTxt:'{p} por lb', minTxt:'mínimo {p}', hastaTxt:'até {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'se o valor declarado passar de {v}', pesoMinTxt:'peso mínimo {n} lb', declTxt:'valor declarado entre {a} e {b}',
+    tFlete:'Frete', tCargos:'Taxas', tImp:'Impostos', tCond:'Condições', porLbTxt:'{p} por lb', minTxt:'mínimo {p}', hastaTxt:'até {h} lb: {p}', fijoTxt:'{n} {p}', porLbCargo:'{n} {p}/lb', desdeTxt:'se o valor declarado passar de {v}', pesoMaxTxt:'peso máximo {n} lb', pesoMinTxt:'peso mínimo {n} lb', declTxt:'valor declarado entre {a} e {b}',
     tarHint:'Tarifa por destino tirada da calculadora de camlogistics.net (sistema Helga). Peso faturável: o maior entre o real e o volumétrico.', impLeg:'Impostos', impTxt:'Cada destino cobra os impostos mostrados na tabela, calculados sobre o valor declarado.', impHint:'As taxas por libra (fuel, intermediação, import fee) usam o peso real.',
     arEyebrow:'Tabela tarifária · códigos SAC e DAI Guatemala 2026 · IVA 12% em todos' }
 };
@@ -757,7 +757,8 @@ function render() {
   const n = ls.findIndex(l => !l.id || !(l.valor > 0));
   if (n >= 0) return vacio(ls.length > 1 ? tr('eLinea', { n: n + 1 }) : tr('eUno'));
   if (!(pesoR > 0)) return vacio(tr('ePeso'));
-  if (pesoR > TAR.pesoMax) return vacio(tr('eMax', { max: TAR.pesoMax }));
+  const maxD = t.pesoMax || TAR.pesoMax;
+  if (pesoR > maxD) return vacio(tr('eMax', { max: maxD }));
   if (t.pesoMin && pesoR < t.pesoMin) return vacio(tr('eMin', { d: nombreD(d), n: t.pesoMin }));
   const decl = ls.reduce((a, l) => a + l.valor, 0);
   if ((t.declMin && decl < t.declMin) || (t.declMax && decl > t.declMax)) return vacio(tr('eDecl', { d: nombreD(d), a: money(t.declMin || 0), b: money(t.declMax || 0) }));
@@ -949,7 +950,7 @@ function pintarTarifa() {
     row.insertCell().textContent = f.bandas ? f.bandas.map(b => tr('hastaTxt', { h: b[0], p: money(b[1]) })).join(' · ') : tr('porLbTxt', { p: money(f.porLb) }) + (f.minimo ? ' · ' + tr('minTxt', { p: money(f.minimo) }) : '');
     row.insertCell().textContent = t.cargos.length ? t.cargos.map(c => c.tipo === 'fijo' ? tr('fijoTxt', { n: c.n, p: money(c.v) }) : c.tipo === 'pctDecl' ? c.n : tr('porLbCargo', { n: c.n, p: money(c.v) }) + (c.min ? ' (' + tr('minTxt', { p: money(c.min) }) + ')' : '')).join(' · ') : '—';
     row.insertCell().textContent = t.impuesto && t.impuesto.tipo === 'dai' ? 'DAI según inciso SAC (0–15%) + IVA ' + t.impuesto.iva + '% · IVA ' + t.ivaServicio + '% sobre servicios' : t.impuesto ? t.impuesto.n + ' ' + pct(t.impuesto.pct) + (t.impuesto.pctFlete ? tr('impFl', { p: t.impuesto.pctFlete }) : '') + (t.impuesto.desde ? ' · ' + tr('desdeTxt', { v: money(t.impuesto.desde) }) : '') : '—';
-    const cond = []; if (t.tc) cond.push('1 USD = ' + t.moneda + ' ' + t.tc.toFixed(2)); if (t.pesoMin) cond.push(tr('pesoMinTxt', { n: t.pesoMin })); if (t.declMin || t.declMax) cond.push(tr('declTxt', { a: money(t.declMin || 0), b: money(t.declMax || 0) }));
+    const cond = []; if (t.tc) cond.push('1 USD = ' + t.moneda + ' ' + t.tc.toFixed(2)); if (t.pesoMin) cond.push(tr('pesoMinTxt', { n: t.pesoMin })); if (t.pesoMax) cond.push(tr('pesoMaxTxt', { n: t.pesoMax })); if (t.declMin || t.declMax) cond.push(tr('declTxt', { a: money(t.declMin || 0), b: money(t.declMax || 0) }));
     row.insertCell().textContent = cond.join(' · ') || '—';
   });
   pintarFormulas();

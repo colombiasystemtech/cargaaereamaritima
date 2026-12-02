@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CAM Tarifas
  * Description: Editor de tarifas del cotizador de Carga Aérea y Marítima (CAM). Publica las tarifas en /wp-json/cam/v1/tarifas para que la calculadora las use.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Colombia System Tech
  * Text Domain: cam-tarifas
  */
@@ -183,7 +183,7 @@ function cam_tarifas_from_post( $post, $actual ) {
 		}
 
 		// Otros
-		foreach ( array( 'ivaServicio', 'tc', 'pesoMin', 'declMin', 'declMax' ) as $k ) {
+		foreach ( array( 'ivaServicio', 'tc', 'pesoMin', 'pesoMax', 'declMin', 'declMax' ) as $k ) {
 			$v = cam_tarifas_num( $p[ $k ] ?? '' );
 			if ( $v > 0 ) {
 				$d[ $k ] = $v;
@@ -358,6 +358,7 @@ function cam_tarifas_page() {
 						cam_tarifas_field( $pre . '[moneda]', $d['moneda'] ?? '', 'Moneda local (ej. GTQ)' );
 						cam_tarifas_field( $pre . '[tc]', $d['tc'] ?? '', 'Tipo de cambio (1 USD = ...)' );
 						cam_tarifas_field( $pre . '[pesoMin]', $d['pesoMin'] ?? '', 'Peso mínimo (lb, opcional)' );
+						cam_tarifas_field( $pre . '[pesoMax]', $d['pesoMax'] ?? '', 'Peso máximo (lb, opcional; si no, el general)' );
 						cam_tarifas_field( $pre . '[declMin]', $d['declMin'] ?? '', 'Valor declarado mínimo (US$, opcional)' );
 						cam_tarifas_field( $pre . '[declMax]', $d['declMax'] ?? '', 'Valor declarado máximo (US$, opcional)' );
 						cam_tarifas_field( $pre . '[whatsapp]', $d['whatsapp'] ?? '', 'WhatsApp del agente (con código de país)' );

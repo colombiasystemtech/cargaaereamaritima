@@ -1,201 +1,203 @@
 {
-  "divisorVol": 166,
-  "pesoMax": 110,
-  "destinos": {
-    "GT": {
-      "flete": {
-        "porLb": 3.7
-      },
-      "cargos": [
-        {
-          "n": "Cargo fijo por envío",
-          "tipo": "fijo",
-          "v": 3
-        },
-        {
-          "n": "Cargo 1.5% del valor declarado",
-          "tipo": "pctDecl",
-          "v": 1.5
-        }
-      ],
-      "ivaServicio": 12,
-      "impuesto": {
-        "n": "DAI + IVA",
-        "tipo": "dai",
-        "iva": 12
-      },
-      "moneda": "GTQ",
-      "tc": 8,
-      "whatsapp": "50364373753"
+ "divisorVol": 166,
+ "pesoMax": 110,
+ "destinos": {
+  "GT": {
+   "flete": {
+    "porLb": 3.7
+   },
+   "cargos": [
+    {
+     "n": "Cargo fijo por envío",
+     "tipo": "fijo",
+     "v": 3
     },
-    "CO": {
-      "flete": {
-        "porLb": 1.19
-      },
-      "cargos": [
-        {
-          "n": "Seguro",
-          "tipo": "fijo",
-          "v": 10
-        },
-        {
-          "n": "Fuel",
-          "tipo": "porLb",
-          "v": 0.15
-        },
-        {
-          "n": "Intermediación",
-          "tipo": "porLb",
-          "v": 0.25,
-          "min": 2.5
-        },
-        {
-          "n": "Import fee",
-          "tipo": "porLb",
-          "v": 0.5,
-          "min": 5
-        }
-      ],
-      "impuesto": {
-        "n": "Impuestos de importación (CIF)",
-        "pct": 31.055,
-        "pctFlete": 7.65,
-        "desde": 200
-      },
-      "whatsapp": "14438225946"
-    },
-    "CR": {
-      "flete": {
-        "porLb": 7.5
-      },
-      "cargos": [
-        {
-          "n": "Fuel",
-          "tipo": "porLb",
-          "v": 0.15
-        },
-        {
-          "n": "Corte de guía",
-          "tipo": "fijo",
-          "v": 5
-        }
-      ],
-      "impuesto": {
-        "n": "Impuesto",
-        "pct": 30
-      },
-      "whatsapp": "50364373753"
-    },
-    "EC": {
-      "flete": {
-        "bandas": [
-          [
-            15,
-            115
-          ],
-          [
-            30,
-            205
-          ],
-          [
-            40,
-            255
-          ],
-          [
-            50,
-            300
-          ]
-        ]
-      },
-      "cargos": [],
-      "impuesto": null,
-      "declMin": 50,
-      "declMax": 400,
-      "whatsapp": "14438225946"
-    },
-    "SV": {
-      "flete": {
-        "porLb": 10
-      },
-      "cargos": [
-        {
-          "n": "Seguro",
-          "tipo": "fijo",
-          "v": 5
-        },
-        {
-          "n": "Fuel",
-          "tipo": "porLb",
-          "v": 0.15
-        }
-      ],
-      "impuesto": {
-        "n": "Impuesto",
-        "pct": 30
-      },
-      "whatsapp": "50364373753"
-    },
-    "US": {
-      "flete": {
-        "porLb": 2
-      },
-      "cargos": [
-        {
-          "n": "Fuel",
-          "tipo": "porLb",
-          "v": 0.15
-        }
-      ],
-      "impuesto": null,
-      "pesoMin": 20,
-      "whatsapp": "14438225946"
-    },
-    "MX": {
-      "flete": {
-        "porLb": 2.5,
-        "minimo": 50
-      },
-      "cargos": [
-        {
-          "n": "Seguro",
-          "tipo": "fijo",
-          "v": 5
-        },
-        {
-          "n": "Fuel",
-          "tipo": "porLb",
-          "v": 0.15
-        },
-        {
-          "n": "Corte de guía",
-          "tipo": "fijo",
-          "v": 5
-        }
-      ],
-      "impuesto": {
-        "n": "Impuesto",
-        "pct": 30
-      },
-      "whatsapp": "5215534688864"
-    },
-    "PR": {
-      "flete": {
-        "porLb": 2.75
-      },
-      "cargos": [
-        {
-          "n": "Seguro",
-          "tipo": "fijo",
-          "v": 5
-        },
-        {
-          "n": "Corte de guía",
-          "tipo": "fijo",
-          "v": 5
-        }
-      ],
-      "impuesto": null,
-      "whatsapp": "14438225946"
+    {
+     "n": "Cargo 1.5% del valor declarado",
+     "tipo": "pctDecl",
+     "v": 1.5
     }
+   ],
+   "ivaServicio": 12,
+   "impuesto": {
+    "n": "DAI + IVA",
+    "tipo": "dai",
+    "iva": 12
+   },
+   "moneda": "GTQ",
+   "tc": 8,
+   "whatsapp": "50364373753"
+  },
+  "CO": {
+   "flete": {
+    "porLb": 1.19
+   },
+   "cargos": [
+    {
+     "n": "Seguro",
+     "tipo": "fijo",
+     "v": 10
+    },
+    {
+     "n": "Fuel",
+     "tipo": "porLb",
+     "v": 0.15
+    },
+    {
+     "n": "Intermediación",
+     "tipo": "porLb",
+     "v": 0.25,
+     "min": 2.5
+    },
+    {
+     "n": "Import fee",
+     "tipo": "porLb",
+     "v": 0.5,
+     "min": 5
+    }
+   ],
+   "impuesto": {
+    "n": "Impuestos de importación (CIF)",
+    "pct": 31.055,
+    "pctFlete": 7.65,
+    "desde": 200
+   },
+   "whatsapp": "14438225946"
+  },
+  "CR": {
+   "flete": {
+    "porLb": 7.5
+   },
+   "cargos": [
+    {
+     "n": "Fuel",
+     "tipo": "porLb",
+     "v": 0.15
+    },
+    {
+     "n": "Corte de guía",
+     "tipo": "fijo",
+     "v": 5
+    }
+   ],
+   "impuesto": {
+    "n": "Impuesto",
+    "pct": 30
+   },
+   "whatsapp": "50364373753"
+  },
+  "EC": {
+   "flete": {
+    "bandas": [
+     [
+      15,
+      115
+     ],
+     [
+      30,
+      205
+     ],
+     [
+      40,
+      255
+     ],
+     [
+      50,
+      300
+     ]
+    ]
+   },
+   "cargos": [],
+   "impuesto": null,
+   "declMin": 50,
+   "declMax": 400,
+   "whatsapp": "14438225946"
+  },
+  "SV": {
+   "flete": {
+    "porLb": 10
+   },
+   "cargos": [
+    {
+     "n": "Seguro",
+     "tipo": "fijo",
+     "v": 5
+    },
+    {
+     "n": "Fuel",
+     "tipo": "porLb",
+     "v": 0.15
+    }
+   ],
+   "impuesto": {
+    "n": "Impuesto",
+    "pct": 30
+   },
+   "whatsapp": "50364373753"
+  },
+  "US": {
+   "flete": {
+    "porLb": 2
+   },
+   "cargos": [
+    {
+     "n": "Fuel",
+     "tipo": "porLb",
+     "v": 0.15
+    }
+   ],
+   "impuesto": null,
+   "pesoMin": 20,
+   "whatsapp": "14438225946"
+  },
+  "MX": {
+   "flete": {
+    "porLb": 2.5,
+    "minimo": 50
+   },
+   "cargos": [
+    {
+     "n": "Seguro",
+     "tipo": "fijo",
+     "v": 5
+    },
+    {
+     "n": "Fuel",
+     "tipo": "porLb",
+     "v": 0.15
+    },
+    {
+     "n": "Corte de guía",
+     "tipo": "fijo",
+     "v": 5
+    }
+   ],
+   "impuesto": {
+    "n": "Impuesto",
+    "pct": 30
+   },
+   "whatsapp": "5215534688864",
+   "pesoMin": 20,
+   "pesoMax": 132
+  },
+  "PR": {
+   "flete": {
+    "porLb": 2.75
+   },
+   "cargos": [
+    {
+     "n": "Seguro",
+     "tipo": "fijo",
+     "v": 5
+    },
+    {
+     "n": "Corte de guía",
+     "tipo": "fijo",
+     "v": 5
+    }
+   ],
+   "impuesto": null,
+   "whatsapp": "14438225946"
   }
+ }
 }
