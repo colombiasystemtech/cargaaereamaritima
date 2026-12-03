@@ -27,6 +27,7 @@ a{color:#2642FE}a:hover{color:#1A30C9}
 .cam-soc:hover{background:rgba(255,255,255,.15)}
 .cam-wa{transition:transform .15s ease}.cam-wa:hover{transform:translateY(-2px)}
 @media (max-width:520px){.cam-ag-flag{flex-basis:44px!important}.cam-ag-flag img{max-width:44px!important;height:20px!important}.cam-ag-txt{display:none}.cam-ag-wa{padding:10px!important}.cam-ag-card{padding:14px!important;gap:10px!important}.cam-ag-in{gap:10px!important}}
+@media (max-width:760px){.cam-cta{justify-content:center!important;padding:0 24px!important}.cam-cta-mascot{width:220px!important;margin:0 auto!important}}
 @media (max-width:640px){.cam-wa-label{display:none}.cam-wa{padding:6px!important}}
 @media (max-width:760px){.cam-nav{order:3;width:100%;flex-wrap:nowrap!important;overflow-x:auto;gap:22px!important;padding-bottom:4px}.cam-nav a{white-space:nowrap}}
 .cam-faq summary::-webkit-details-marker{display:none}
@@ -460,16 +461,17 @@ El peso máximo varía según el país.</p>
 
 <!-- CTA BAND -->
 <div style="padding: 0 24px 104px; background: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; border-radius: 28px; background: #1B33D6; padding: 64px 56px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; position: relative; overflow: hidden">
+<div class="cam-cta" style="max-width: 1240px; margin: 0 auto; border-radius: 28px; background: #1B33D6; padding: 0 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; position: relative; overflow: hidden">
 <svg width="460" height="460" viewBox="0 0 24 24" fill="none" stroke="#5FA8FF" stroke-width="0.5" aria-hidden="true" style="position: absolute; right: -70px; top: -90px; opacity: 0.25"><path d="M3 7l9-4 9 4-9 4-9-4z"></path><path d="M3 7v10l9 4 9-4V7"></path><path d="M12 11v10"></path></svg>
-<div style="position: relative; max-width: 640px">
+<div style="position: relative; flex: 1 1 420px; max-width: 680px; padding: 60px 0; align-self: center">
 <h2 style="margin: 0; font: 800 44px/1.08 Montserrat, sans-serif; letter-spacing: -1.2px; color: #FFFFFF"><span data-i18n="ctaTitle">¿Listo para enviar a casa?</span></h2>
 <p style="margin: 14px 0 0; font-size: 18px; line-height: 1.6; color: #E4DEFA"><span data-i18n="ctaSub">Escríbenos por WhatsApp y coordinamos la recolección de tus cajas.</span></p>
-</div>
-<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px">
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
 <a class="cam-btn" href="#agentes" style="background: #2642FE; color: #FFFFFF; border: 1.5px solid rgba(255,255,255,.75); box-shadow: 0 10px 24px rgba(10,20,120,.35); font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 12px; text-decoration: none"><span data-i18n="ctaBtn1">Escribir por WhatsApp</span></a>
 <a class="cam-btn" href="#cotizar" style="background: #FFFFFF; color: #1B0670; font-weight: 700; font-size: 17px; padding: 18px 28px; border-radius: 12px; text-decoration: none"><span data-i18n="cta1">Cotiza tu envío</span></a>
 </div>
+</div>
+<img class="cam-cta-mascot" src="img/mascota/capibara-cam.webp" alt="Capibara de CAM, nuestro asesor" width="300" height="384" loading="lazy" style="position: relative; display: block; width: 300px; height: auto; margin: 24px 8px 0 0">
 </div>
 </div>
 
@@ -518,9 +520,9 @@ El peso máximo varía según el país.</p>
 
 <!-- FLOATING WHATSAPP -->
 <a class="cam-wa" target="_blank" rel="noopener" href="https://wa.me/14438225946" aria-label="WhatsApp +1 443 822 5946" style="position: fixed; right: 24px; bottom: 24px; z-index: 50; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border-radius: 999px; background: #FFFFFF; color: #12044F; text-decoration: none; box-shadow: 0 12px 32px rgba(18,4,79,.28); font: 700 15px Inter, sans-serif">
-<span style="width: 52px; height: 52px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; flex: 0 0 auto">
-<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5C9.6 4.5 4.5 9.5 4.5 15.8c0 2.2.6 4.2 1.7 6L4.6 27.5l5.9-1.5c1.7.9 3.6 1.4 5.5 1.4 6.4 0 11.5-5.1 11.5-11.4S22.4 4.5 16 4.5z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path><path d="M11.6 10.4c.3-.3.8-.3 1.1 0l1.5 2.2c.2.4.2.8-.1 1.1l-.8.8c.6 1.5 1.8 2.8 3.4 3.5l.8-.8c.3-.3.8-.4 1.1-.1l2.2 1.4c.4.3.4.8.1 1.2l-.9 1c-.6.6-1.6.8-2.4.5-3.2-1.2-5.6-3.6-6.8-6.8-.3-.8-.1-1.8.5-2.4l.3-.6z" fill="#FFFFFF"></path></svg>
-</span>
+<span style="position: relative; width: 56px; height: 56px; flex: 0 0 auto"><img src="img/mascota/capibara-avatar.webp" alt="" width="56" height="56" style="display: block; width: 56px; height: 56px; border-radius: 50%; background: #EEF0FF; box-shadow: 0 0 0 2px #25D366"><span style="position: absolute; right: -4px; bottom: -4px; width: 26px; height: 26px; border-radius: 50%; background: #25D366; border: 2px solid #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="15" height="15" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4.5C9.6 4.5 4.5 9.5 4.5 15.8c0 2.2.6 4.2 1.7 6L4.6 27.5l5.9-1.5c1.7.9 3.6 1.4 5.5 1.4 6.4 0 11.5-5.1 11.5-11.4S22.4 4.5 16 4.5z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path><path d="M11.6 10.4c.3-.3.8-.3 1.1 0l1.5 2.2c.2.4.2.8-.1 1.1l-.8.8c.6 1.5 1.8 2.8 3.4 3.5l.8-.8c.3-.3.8-.4 1.1-.1l2.2 1.4c.4.3.4.8.1 1.2l-.9 1c-.6.6-1.6.8-2.4.5-3.2-1.2-5.6-3.6-6.8-6.8-.3-.8-.1-1.8.5-2.4l.3-.6z" fill="#FFFFFF"></path></svg>
+</span></span>
 <span class="cam-wa-label"><span data-i18n="waLabel">¿Hablamos por WhatsApp?</span></span>
 </a>
 
