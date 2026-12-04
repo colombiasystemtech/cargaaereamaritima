@@ -1,0 +1,22 @@
+<?php
+// Script de instalación de un solo uso: activa CAM Sitio, crea la página y se borra.
+define('WP_ADMIN', true);
+require __DIR__ . '/wp-load.php';
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+header('Content-Type: application/json');
+$out = array();
+$act = activate_plugin('cam-sitio/cam-sitio.php');
+$out['activate'] = is_wp_error($act) ? $act->get_error_message() : 'ok';
+if (!function_exists('cam_sitio_build')) { include_once WP_PLUGIN_DIR . '/cam-sitio/cam-sitio.php'; }
+wp_set_current_user(0);
+$id = cam_sitio_build();
+if (is_wp_error($id)) { $out['error'] = $id->get_error_message(); }
+else {
+  wp_update_post(array('ID'=>$id,'post_status'=>'publish','post_name'=>'vista-previa-cam-af62743be8082bba'));
+  update_post_meta($id, '_yoast_wpseo_meta-robots-noindex', '1');
+  $out['page'] = $id; $out['url'] = get_permalink($id);
+  $out['elementor'] = defined('ELEMENTOR_VERSION') ? ELEMENTOR_VERSION : 'no';
+  $out['pro'] = defined('ELEMENTOR_PRO_VERSION') ? ELEMENTOR_PRO_VERSION : 'no';
+}
+@unlink(__FILE__);
+echo json_encode($out);
